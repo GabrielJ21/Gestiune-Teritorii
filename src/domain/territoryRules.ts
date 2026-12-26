@@ -8,8 +8,8 @@ import type {
   TerritoryWithAssignments,
 } from './types';
 
-export const TERRITORY_ID_MIN = 4;
-export const TERRITORY_ID_MAX = 108;
+export const TERRITORY_ID_MIN = 3;
+export const TERRITORY_ID_MAX = 105;
 export const TERRITORY_TOTAL_COUNT = TERRITORY_ID_MAX - TERRITORY_ID_MIN + 1;
 export const MAX_ASSIGNMENT_MONTHS = 4;
 export const WARNING_DAYS_THRESHOLD = 14;

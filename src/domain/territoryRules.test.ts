@@ -47,10 +47,10 @@ function makeRecord(
 }
 
 describe('territory domain constants', () => {
-  it('defines the exact 4..108 range (105 territories)', () => {
-    expect(TERRITORY_ID_MIN).toBe(4);
-    expect(TERRITORY_ID_MAX).toBe(108);
-    expect(TERRITORY_TOTAL_COUNT).toBe(105);
+  it('defines the exact 3..105 range (103 territories)', () => {
+    expect(TERRITORY_ID_MIN).toBe(3);
+    expect(TERRITORY_ID_MAX).toBe(105);
+    expect(TERRITORY_TOTAL_COUNT).toBe(103);
     expect(WARNING_DAYS_THRESHOLD).toBe(14);
   });
 });

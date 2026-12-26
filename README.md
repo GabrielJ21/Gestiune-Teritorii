@@ -1,12 +1,12 @@
 # Gestiune Teritorii
 
-Aplicație web PWA (iOS, Android, Desktop) pentru monitorizarea rapidă a repartizării a **105 teritorii (`4–108`)**, cu termen maxim de păstrare de **4 luni** și prag de avertizare cu **14 zile** înainte de scadență.
+Aplicație web PWA (iOS, Android, Desktop) pentru monitorizarea rapidă a repartizării a **103 teritorii (`3–105`)**, cu termen maxim de păstrare de **4 luni** și prag de avertizare cu **14 zile** înainte de scadență.
 
 ## Arhitectură
 - **`src/domain/`** — logică pură TypeScript (calcul exact la 4 luni calendaristice, clasificare statusuri, zile libere, normalizare text fără diacritice), acoperită cu teste unitare Vitest.
 - **`src/data/`** — Data Access Layer (Repository Pattern) care izolează complet Supabase.
 - **`src/ui/`** — componente subțiri mobile-first (Tailwind CSS + `lucide-react`), Dark Mode implicit cu comutare pe Light Mode.
-- **`supabase/schema.sql`** — schema SQL idempotentă (tabele, constrângeri, index unic pentru atribuire activă, RLS și seed `4–108`).
+- **`supabase/schema.sql`** — schema SQL idempotentă (tabele, constrângeri, index unic pentru atribuire activă, RLS și seed `3–105`).
 
 ---
 
@@ -14,7 +14,7 @@ Aplicație web PWA (iOS, Android, Desktop) pentru monitorizarea rapidă a repart
 
 1. Creează un proiect gratuit pe [supabase.com](https://supabase.com).
 2. Deschide **SQL Editor** → **New query**, copiază întregul conținut al fișierului `supabase/schema.sql` și apasă **Run**.
-   - Scriptul este idempotent (poate fi rulat din nou fără erori) și populează automat teritoriile `4–108`.
+   - Scriptul este idempotent (poate fi rulat din nou fără erori) și populează automat teritoriile `3–105`.
 3. Din **Project Settings → API**, copiază:
    - **Project URL** (`VITE_SUPABASE_URL`)
    - **anon public key** (`VITE_SUPABASE_ANON_KEY`)

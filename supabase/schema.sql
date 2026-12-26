@@ -1,11 +1,11 @@
 -- =============================================================================
 -- Gestiune Teritorii — Supabase PostgreSQL Schema (Idempotent)
--- Territories range: 4..108 (105 territories)
+-- Territories range: 3..105 (103 territories)
 -- =============================================================================
 
 -- 1. Tables
 CREATE TABLE IF NOT EXISTS public.territories (
-  id integer PRIMARY KEY CHECK (id >= 4 AND id <= 108),
+  id integer PRIMARY KEY CHECK (id >= 3 AND id <= 105),
   locality text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
@@ -90,7 +90,7 @@ CREATE POLICY assignments_authenticated_delete
   FOR DELETE
   USING (auth.role() = 'authenticated');
 
--- 4. Seed: Territories 4 through 108 (105 territories)
+-- 4. Seed: Territories 3 through 105 (103 territories)
 INSERT INTO public.territories (id)
-SELECT generate_series(4, 108)
+SELECT generate_series(3, 105)
 ON CONFLICT (id) DO NOTHING;

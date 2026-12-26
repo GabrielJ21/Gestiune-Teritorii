@@ -29,7 +29,7 @@ export default defineConfig({
       manifest: {
         name: 'Gestiune Teritorii',
         short_name: 'Teritorii',
-        description: 'Monitorizare rapidă a repartizării teritoriilor (4–108).',
+        description: 'Monitorizare rapidă a repartizării teritoriilor (3–105).',
         lang: 'ro',
         start_url: '/',
         scope: '/',

@@ -1,7 +1,7 @@
 # SPEC.md — Aplicație PWA pentru Monitorizarea Teritoriilor
 
 ## 1. Obiectiv și Context
-O aplicație web simplă, instalabilă ca **PWA** (iOS, Android, Windows), folosită de **2 persoane** (cu același cont de autentificare) pentru a monitoriza repartizarea a **105 teritorii** (numerotate de la `4` la `108`).
+O aplicație web simplă, instalabilă ca **PWA** (iOS, Android, Windows), folosită de **2 persoane** (cu același cont de autentificare) pentru a monitoriza repartizarea a **103 teritorii** (numerotate de la `3` la `105`).
 
 Scopul principal este înregistrarea rapidă pe teren (flux de ~5 secunde) a predării/returnării unui teritoriu și identificarea imediată a teritoriilor care au depășit termenul maxim de păstrare de **4 luni** sau care stau nerepartizate de mult timp.
 
@@ -24,10 +24,10 @@ Scopul principal este înregistrarea rapidă pe teren (flux de ~5 secunde) a pre
 Se respectă principiul **Single Source of Truth**: starea unui teritoriu (activ, liber, depășit, zile nerepartizat) **nu** se stochează în baza de date, ci se calculează din istoricul atribuirilor.
 
 ### Tabelul `territories`
-Pre-populat (seed) cu ID-urile de la `4` la `108` inclusiv.
+Pre-populat (seed) cu ID-urile de la `3` la `105` inclusiv.
 | Coloană | Tip | Constrângeri / Note |
 | :--- | :--- | :--- |
-| `id` | `integer` | `PRIMARY KEY`, `CHECK (id >= 4 AND id <= 108)` |
+| `id` | `integer` | `PRIMARY KEY`, `CHECK (id >= 3 AND id <= 105)` |
 | `locality` | `text` | `NULL` inițial; editabil ulterior din aplicație |
 | `created_at` | `timestamptz` | `DEFAULT now()` |
 
@@ -89,7 +89,7 @@ Nu se creează bare de navigare cu tab-uri, meniuri laterale (drawer) sau pagini
 ### Ecranul Principal (Dashboard)
 1. **Header compact:** Titlu + bară de căutare rapidă (cu buton `X` de resetare).
 2. **Filtre rapide (chips/pills cu contor):**
-   - `Toate (105)` | `Depășite (N)` | `Curând (N)` | `Active (N)` | `Libere (N)`
+   - `Toate (103)` | `Depășite (N)` | `Curând (N)` | `Active (N)` | `Libere (N)`
 3. **Lista de teritorii:**
    - Sortare implicită utilă: `Depășite` primele, apoi `Curând`, apoi restul în ordinea numărului (sau sortare simplă după număr cu filtrele de sus).
    - Fiecare card/rând afișează:
@@ -141,7 +141,7 @@ src/
 - **Fără apeluri Supabase în componente UI:** toate operațiile de citire/scriere trec prin `territoryRepository`.
 - **Fără logică de calcul de date în JSX:** toate calculele de status și durată stau în `src/domain/territoryRules.ts`.
 - **Variabile de mediu:** `VITE_SUPABASE_URL` și `VITE_SUPABASE_ANON_KEY` în `.env.local` (cu `.env.example` inclus în repo).
-- **Seed SQL:** Include un fișier `supabase/schema.sql` complet (tabele, index unic, RLS, și generarea automată a teritoriilor `4..108` folosind `generate_series(4, 108)`).
+- **Seed SQL:** Include un fișier `supabase/schema.sql` complet (tabele, index unic, RLS, și generarea automată a teritoriilor `3..105` folosind `generate_series(3, 105)`).
 
 ---
 
